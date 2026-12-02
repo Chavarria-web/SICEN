@@ -1,0 +1,16 @@
+# Dependencias y compilados
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Variables de entorno (contienen credenciales: NO subir)
+.env
+.env.*
+!.env.example
+
+# Registros y archivos del sistema
+*.log
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
