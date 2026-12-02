@@ -1,0 +1,125 @@
+/* Ajustes de SICEN sobre Bootstrap 5.3. Colores con contraste WCAG AA (≥ 4.5:1). */
+:root {
+  --sicen-primario: #0a58ca;
+  --sicen-primario-hover: #084298;
+  --bs-link-color: #0a58ca;
+  --bs-link-hover-color: #084298;
+}
+
+:root[data-bs-theme='dark'] {
+  --sicen-primario: #6ea8fe;
+  --sicen-primario-hover: #9ec5fe;
+  --bs-link-color: #6ea8fe;
+  --bs-link-hover-color: #9ec5fe;
+}
+
+.btn-primary {
+  --bs-btn-bg: #0a58ca;
+  --bs-btn-border-color: #0a58ca;
+  --bs-btn-hover-bg: #084298;
+  --bs-btn-hover-border-color: #084298;
+  --bs-btn-active-bg: #084298;
+  --bs-btn-active-border-color: #084298;
+  --bs-btn-disabled-bg: #0a58ca;
+  --bs-btn-disabled-border-color: #0a58ca;
+}
+
+[data-bs-theme='dark'] .btn-primary {
+  --bs-btn-color: #000;
+  --bs-btn-hover-color: #000;
+  --bs-btn-active-color: #000;
+  --bs-btn-disabled-color: #000;
+  --bs-btn-bg: #6ea8fe;
+  --bs-btn-border-color: #6ea8fe;
+  --bs-btn-hover-bg: #9ec5fe;
+  --bs-btn-hover-border-color: #9ec5fe;
+  --bs-btn-active-bg: #9ec5fe;
+  --bs-btn-disabled-bg: #6ea8fe;
+}
+
+body {
+  min-height: 100vh;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.contenido-principal {
+  flex: 1 0 auto;
+}
+
+.enlace-saltar {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  z-index: 2000;
+  padding: 0.5rem 1rem;
+  background: var(--bs-body-bg);
+}
+
+.enlace-saltar:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+
+.login-fondo {
+  background: linear-gradient(160deg, #e7f0fd 0%, #f8f9fa 60%);
+}
+
+.login-tarjeta {
+  max-width: 26rem;
+  width: 100%;
+}
+
+.tabla-contenedor {
+  overflow-x: auto;
+}
+
+.pregunta-obligatoria::after {
+  content: ' *';
+  color: var(--bs-danger-text-emphasis);
+}
+
+/* Modo oscuro del sistema (cuando el tema está en "auto") */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-bs-theme='light']) .login-fondo {
+    background: linear-gradient(160deg, #0b1b33 0%, #212529 60%);
+  }
+}
+
+[data-bs-theme='dark'] .login-fondo {
+  background: linear-gradient(160deg, #0b1b33 0%, #212529 60%);
+}
+
+/* Alto contraste solicitado por el sistema */
+@media (prefers-contrast: more) {
+  .card,
+  .form-control,
+  .form-select,
+  .table {
+    border-color: currentColor;
+  }
+
+  .text-body-secondary {
+    color: var(--bs-body-color) !important;
+  }
+}
+
+/* Reducir animaciones si el usuario lo prefiere */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Pantallas pequeñas: botones de acción a ancho completo */
+@media (max-width: 575.98px) {
+  .acciones-moviles .btn {
+    width: 100%;
+    margin-bottom: 0.25rem;
+  }
+}
